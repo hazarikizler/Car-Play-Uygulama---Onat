@@ -10,9 +10,9 @@ enum AmbientAction: String, AppEnum {
 
     static var typeDisplayRepresentation = TypeDisplayRepresentation(name: "Ambiyans komutu")
     static var caseDisplayRepresentations: [AmbientAction: DisplayRepresentation] = [
-        .powerOn: "Işığı aç",
-        .powerOff: "Işığı kapat",
-        .red: "Kırmızı",
+        .powerOn: "IÅŸÄ±ÄŸÄ± aÃ§",
+        .powerOff: "IÅŸÄ±ÄŸÄ± kapat",
+        .red: "KÄ±rmÄ±zÄ±",
         .blue: "Mavi"
     ]
 
@@ -27,11 +27,9 @@ enum AmbientAction: String, AppEnum {
 }
 
 struct SendAmbientCommandIntent: AppIntent {
-    static var title: LocalizedStringResource = "Ambiyans ışığını kontrol et"
-    static var description = IntentDescription("Peugeot 308 ambiyans ışığına bir doğrulanmış komut gönderir.")
+    static var title: LocalizedStringResource = "Ambiyans Ä±ÅŸÄ±ÄŸÄ±nÄ± kontrol et"
+    static var description = IntentDescription("Peugeot 308 ambiyans Ä±ÅŸÄ±ÄŸÄ±na bir doÄŸrulanmÄ±ÅŸ komut gÃ¶nderir.")
     static var authenticationPolicy: IntentAuthenticationPolicy = .alwaysAllowed
-    static var supportedModes: IntentModes = [.background]
-
     @Parameter(title: "Komut") var action: AmbientAction
 
     init() {
@@ -44,7 +42,7 @@ struct SendAmbientCommandIntent: AppIntent {
 
     func perform() async throws -> some IntentResult & ProvidesDialog {
         try await WidgetBLECommandSender.send(action.payload)
-        return .result(dialog: "Komut gönderildi. Kontrolcü yanıtı alınmıyor.")
+        return .result(dialog: "Komut gÃ¶nderildi. KontrolcÃ¼ yanÄ±tÄ± alÄ±nmÄ±yor.")
     }
 }
 
@@ -70,11 +68,11 @@ struct AmbientWidgetView: View {
     var body: some View {
         VStack(spacing: 10) {
             HStack(spacing: 10) {
-                actionButton("Aç", symbol: "lightbulb.fill", action: .powerOn)
+                actionButton("AÃ§", symbol: "lightbulb.fill", action: .powerOn)
                 actionButton("Kapat", symbol: "lightbulb", action: .powerOff)
             }
             HStack(spacing: 10) {
-                actionButton("Kırmızı", symbol: "circle.fill", action: .red, tint: .red)
+                actionButton("KÄ±rmÄ±zÄ±", symbol: "circle.fill", action: .red, tint: .red)
                 actionButton("Mavi", symbol: "circle.fill", action: .blue, tint: .blue)
             }
         }
@@ -109,7 +107,8 @@ struct AmbientControlWidget: Widget {
             AmbientWidgetView()
         }
         .configurationDisplayName("Peugeot ambiyans")
-        .description("Ambiyans ışığını aç, kapat veya rengi değiştir.")
+        .description("Ambiyans Ä±ÅŸÄ±ÄŸÄ±nÄ± aÃ§, kapat veya rengi deÄŸiÅŸtir.")
         .supportedFamilies([.systemSmall])
     }
 }
+
