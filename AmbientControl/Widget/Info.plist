@@ -17,13 +17,14 @@
 	<key>CFBundleVersion</key>
 	<string>1</string>
 	<key>NSBluetoothAlwaysUsageDescription</key>
-	<string>Peugeot 308 ambiyans ışığını kontrol etmek için Bluetooth kullanılır.</string>
+	<string>Peugeot 308 ambiyans Ä±ÅŸÄ±ÄŸÄ±nÄ± kontrol etmek iÃ§in Bluetooth kullanÄ±lÄ±r.</string>
 	<key>NSExtension</key>
 	<dict>
 		<key>NSExtensionPointIdentifier</key>
 		<string>com.apple.widgetkit-extension</string>
 		<key>NSExtensionPrincipalClass</key>
-		<string>$(PRODUCT_MODULE_NAME).AmbientWidget</string>
+		<string>$(PRODUCT_MODULE_NAME).AmbientControlWidget</string>
 	</dict>
 </dict>
 </plist>
+
