@@ -12,9 +12,9 @@ An iPhone app for controlling the verified ambient-light functions of the Peugeo
 
 CarPlay widget support is included as an iOS 26 small interactive widget. Its button actions make a fresh BLE connection and use the same verified commands. CarPlay and locked-phone behavior still require testing in the target vehicle and iPhone.
 
-## Build on GitHub Actions
+## Build and TestFlight on GitHub Actions
 
-The workflow at `.github/workflows/ios-build.yml` builds the app and widget for the iOS Simulator and produces an unsigned iPhone `.ipa` using a GitHub-hosted macOS runner. The iPhone package needs to be signed on Windows before installation.
+The workflow at `.github/workflows/ios-build.yml` builds the app and widget for the iOS Simulator and produces an unsigned iPhone `.ipa` using a GitHub-hosted macOS runner. If Apple signing secrets are configured, you can manually start the same workflow with **Sign the app and upload it to TestFlight** enabled to create a signed archive and upload it to App Store Connect. See [`docs/BUILD-AND-CARPLAY.md`](docs/BUILD-AND-CARPLAY.md) for setup.
 
 ## Local build
 
@@ -22,7 +22,7 @@ Open `AmbientControl.xcodeproj` in Xcode on macOS, select the `AmbientControl` s
 
 ## Device installation and signing
 
-The simulator artifact cannot be installed on an iPhone. Use the `AmbientControl-iPhone-Unsigned` workflow artifact with a Windows sideloading tool such as [Sideloadly](https://sideloadly.io/), which signs the package with your Apple account while installing it over USB. Free Apple accounts have a seven-day signing period, so the app needs periodic refreshing. No Apple account details are stored in this repository. The full steps and limitations are in [`docs/BUILD-AND-CARPLAY.md`](docs/BUILD-AND-CARPLAY.md).
+The simulator artifact cannot be installed on an iPhone. With the paid Apple Developer Program, use the workflow's optional TestFlight upload and install the processed build from Apple's TestFlight app. The unsigned package can still be used for a separate Windows sideloading route. No Apple credentials or signing keys belong in source files; store the required values only as protected GitHub Actions secrets. The full steps are in [`docs/BUILD-AND-CARPLAY.md`](docs/BUILD-AND-CARPLAY.md).
 
 ## Verified command set
 
