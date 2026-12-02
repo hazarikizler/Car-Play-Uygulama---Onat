@@ -87,7 +87,12 @@ private final class BLEWriteSession: NSObject, CBCentralManagerDelegate, CBPerip
         }
 
         peripheral.writeValue(data, for: characteristic, type: .withoutResponse)
-        finish()
+        // A write without response has no delegate callback. Keep the BLE
+        // connection alive briefly so CoreBluetooth can transmit the queued
+        // packet before finish() cancels the connection.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
+            self?.finish()
+        }
     }
 
     private func finish(throwing error: Error? = nil) {
