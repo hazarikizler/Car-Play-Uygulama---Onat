@@ -35,3 +35,30 @@ jobs:
           name: AmbientControl-iOS-Simulator
           path: build/DerivedData/Build/Products/Debug-iphonesimulator/AmbientControl.app
           if-no-files-found: error
+
+      - name: Build unsigned iPhone app
+        run: >-
+          xcodebuild
+          -project AmbientControl.xcodeproj
+          -scheme AmbientControl
+          -sdk iphoneos
+          -configuration Debug
+          -destination 'generic/platform=iOS'
+          -derivedDataPath build/DeviceDerivedData
+          CODE_SIGNING_ALLOWED=NO
+          build
+
+      - name: Package unsigned iPhone app
+        run: |
+          mkdir -p build/ipa/Payload
+          cp -R build/DeviceDerivedData/Build/Products/Debug-iphoneos/AmbientControl.app build/ipa/Payload/
+          cd build/ipa
+          /usr/bin/zip -qry ../../AmbientControl-Unsigned.ipa Payload
+
+      - name: Upload unsigned iPhone package
+        uses: actions/upload-artifact@v4
+        with:
+          name: AmbientControl-iPhone-Unsigned
+          path: AmbientControl-Unsigned.ipa
+          if-no-files-found: error
+

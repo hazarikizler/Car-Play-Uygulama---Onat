@@ -16,7 +16,18 @@ Only touchscreen CarPlay systems support widget interaction. CarPlay placement a
 
 ## Build and install path
 
-The GitHub Actions workflow runs on a GitHub-hosted macOS 26 runner and builds for the iOS Simulator without signing. The resulting artifact is useful for confirming the Xcode project builds, but it is not installable on an iPhone.
+The GitHub Actions workflow runs on a GitHub-hosted macOS 26 runner. It builds the iOS Simulator app and also creates an unsigned iPhone `.ipa`. The iPhone package must be signed before iOS will install it.
+
+### Free Windows test install
+
+1. Open the successful `iOS build` run in the repository's Actions tab and download the `AmbientControl-iPhone-Unsigned` artifact.
+2. Install Sideloadly from its official Windows download page. Its Windows setup requires Apple's web versions of iTunes and iCloud.
+3. Connect the iPhone to the Windows PC over USB, unlock it, and approve the Trust This Computer prompt if it appears.
+4. Open the `.ipa` in Sideloadly, enter your Apple Account in Sideloadly, and start the install. Credentials stay out of GitHub and this project.
+5. A free Apple account signature expires after seven days. Re-sign and refresh the app from Sideloadly before it expires.
+6. Add the widget for the car under iPhone Settings > General > CarPlay > [your vehicle] > Widgets. If iOS requests Developer Mode for the development-signed app, enable it under Settings > Privacy & Security > Developer Mode and restart the iPhone.
+
+Sideloadly is a third-party sideloading tool, not an Apple distribution service. The unsigned iPhone package and its widget have not yet been installed on the target phone. Widget execution over CarPlay still requires in-car testing.
 
 For an iPhone install, Xcode must sign the app with an Apple development identity and a provisioning profile that includes the iPhone. TestFlight distribution requires Apple Developer Program membership. A GitHub Actions device build would need signing assets stored as protected repository secrets. This repository intentionally contains no signing material. First establish the simulator build, then choose a device installation route without purchasing a membership as part of this work.
 

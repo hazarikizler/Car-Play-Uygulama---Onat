@@ -14,7 +14,7 @@ CarPlay widget support is included as an iOS 26 small interactive widget. Its bu
 
 ## Build on GitHub Actions
 
-The workflow at `.github/workflows/ios-build.yml` builds the app and widget for the iOS Simulator using a GitHub-hosted macOS runner. It uploads the unsigned simulator app as a workflow artifact. This confirms compilation but does not install the app on a physical iPhone.
+The workflow at `.github/workflows/ios-build.yml` builds the app and widget for the iOS Simulator and produces an unsigned iPhone `.ipa` using a GitHub-hosted macOS runner. The iPhone package needs to be signed on Windows before installation.
 
 ## Local build
 
@@ -22,7 +22,7 @@ Open `AmbientControl.xcodeproj` in Xcode on macOS, select the `AmbientControl` s
 
 ## Device installation and signing
 
-The simulator artifact is unsigned for devices. Installing on an iPhone needs an Apple development signing identity and a registered device or a distribution route such as TestFlight. No signing certificates, provisioning profiles, or Apple account secrets are stored in this repository.
+The simulator artifact cannot be installed on an iPhone. Use the `AmbientControl-iPhone-Unsigned` workflow artifact with a Windows sideloading tool such as [Sideloadly](https://sideloadly.io/), which signs the package with your Apple account while installing it over USB. Free Apple accounts have a seven-day signing period, so the app needs periodic refreshing. No Apple account details are stored in this repository. The full steps and limitations are in [`docs/BUILD-AND-CARPLAY.md`](docs/BUILD-AND-CARPLAY.md).
 
 ## Verified command set
 
