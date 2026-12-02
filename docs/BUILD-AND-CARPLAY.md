@@ -10,7 +10,7 @@ The app does not scan continuously in the background. CarPlay widget actions sta
 
 Apple documents interactive widgets in CarPlay on iOS 26. The widget uses the small system widget family and provides simple, one-tap on, off, red, and blue actions. It does not add a CarPlay app category or touch vehicle safety functions. The driver must add the widget for the vehicle in iPhone Settings under General and CarPlay.
 
-The App Intent requests background execution and allows execution while the iPhone is locked. Apple still notes that widget interactions on a locked device normally require authentication unless the intent's authentication policy allows them. The locked-screen policy does not guarantee that Bluetooth will be available to an extension or that a short-lived BLE connection will finish. Real behavior needs verification with the target iPhone, iOS version, car display, and controller.
+The App Intent runs from the widget extension and allows execution while the iPhone is locked. Apple still notes that widget interactions on a locked device normally require authentication unless the intent's authentication policy allows them. The locked-screen policy does not guarantee that Bluetooth will be available to an extension or that a short-lived BLE connection will finish. Real behavior needs verification with the target iPhone, iOS version, car display, and controller.
 
 Only touchscreen CarPlay systems support widget interaction. CarPlay placement and availability depend on vehicle and iOS support. The widget is limited to small, glanceable controls.
 
@@ -27,3 +27,4 @@ For an iPhone install, Xcode must sign the app with an Apple development identit
 - The widget and background BLE route have not yet been tested in a vehicle.
 - The GitHub Actions build has not run until the workflow is committed and triggered.
 - No `bluetoothd-hci-latest.pklg` file was present in the assigned local folder when this project was started.
+
