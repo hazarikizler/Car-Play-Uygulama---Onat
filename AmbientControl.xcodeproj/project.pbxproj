@@ -1,0 +1,84 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 60;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10000000000000000000001 /* AmbientControlApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000001 /* AmbientControlApp.swift */; };
+		A10000000000000000000002 /* BluetoothController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000002 /* BluetoothController.swift */; };
+		A10000000000000000000003 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000003 /* ContentView.swift */; };
+		A10000000000000000000004 /* AmbientWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000004 /* AmbientWidget.swift */; };
+		A10000000000000000000005 /* WidgetBLECommandSender.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000005 /* WidgetBLECommandSender.swift */; };
+		A10000000000000000000006 /* AmbientControlWidget.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = B10000000000000000000011 /* AmbientControlWidget.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		C10000000000000000000001 /* PBXContainerItemProxy */ = {isa = PBXContainerItemProxy; containerPortal = D10000000000000000000001 /* Project object */; proxyType = 1; remoteGlobalIDString = E10000000000000000000002; remoteInfo = AmbientControlWidget; };
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		F10000000000000000000002 /* Embed App Extensions */ = {isa = PBXCopyFilesBuildPhase; buildActionMask = 2147483647; dstPath = ""; dstSubfolderSpec = 13; files = (A10000000000000000000006 /* AmbientControlWidget.appex in Embed App Extensions */, ); name = "Embed App Extensions"; runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		B10000000000000000000001 /* AmbientControlApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AmbientControlApp.swift; sourceTree = "<group>"; };
+		B10000000000000000000002 /* BluetoothController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BluetoothController.swift; sourceTree = "<group>"; };
+		B10000000000000000000003 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		B10000000000000000000004 /* AmbientWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AmbientWidget.swift; sourceTree = "<group>"; };
+		B10000000000000000000005 /* WidgetBLECommandSender.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetBLECommandSender.swift; sourceTree = "<group>"; };
+		B10000000000000000000006 /* AppInfo.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B10000000000000000000007 /* WidgetInfo.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B10000000000000000000008 /* AmbientControl.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AmbientControl.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B10000000000000000000011 /* AmbientControlWidget.appex */ = {isa = PBXFileReference; explicitFileType = wrapper.app-extension; includeInIndex = 0; path = AmbientControlWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		F10000000000000000000003 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		F10000000000000000000004 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		D10000000000000000000001 = {isa = PBXGroup; children = (D10000000000000000000002 /* AmbientControl */, D10000000000000000000003 /* Products */, ); sourceTree = "<group>"; };
+		D10000000000000000000002 /* AmbientControl */ = {isa = PBXGroup; path = AmbientControl; sourceTree = "<group>"; children = (D10000000000000000000004 /* App */, D10000000000000000000005 /* Widget */, ); };
+		D10000000000000000000003 /* Products */ = {isa = PBXGroup; name = Products; sourceTree = "<group>"; children = (B10000000000000000000008 /* AmbientControl.app */, B10000000000000000000011 /* AmbientControlWidget.appex */, ); };
+		D10000000000000000000004 /* App */ = {isa = PBXGroup; path = App; sourceTree = "<group>"; children = (B10000000000000000000001 /* AmbientControlApp.swift */, B10000000000000000000002 /* BluetoothController.swift */, B10000000000000000000003 /* ContentView.swift */, B10000000000000000000006 /* AppInfo.plist */, ); };
+		D10000000000000000000005 /* Widget */ = {isa = PBXGroup; path = Widget; sourceTree = "<group>"; children = (B10000000000000000000004 /* AmbientWidget.swift */, B10000000000000000000005 /* WidgetBLECommandSender.swift */, B10000000000000000000007 /* WidgetInfo.plist */, ); };
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		E10000000000000000000001 /* AmbientControl */ = {isa = PBXNativeTarget; buildConfigurationList = G10000000000000000000001 /* Build configuration list for PBXNativeTarget "AmbientControl" */; buildPhases = (F10000000000000000000001 /* Sources */, F10000000000000000000003 /* Frameworks */, F10000000000000000000002 /* Embed App Extensions */, ); buildRules = (); dependencies = (H10000000000000000000001 /* PBXTargetDependency */, ); name = AmbientControl; productName = AmbientControl; productReference = B10000000000000000000008 /* AmbientControl.app */; productType = "com.apple.product-type.application"; };
+		E10000000000000000000002 /* AmbientControlWidget */ = {isa = PBXNativeTarget; buildConfigurationList = G10000000000000000000002 /* Build configuration list for PBXNativeTarget "AmbientControlWidget" */; buildPhases = (F10000000000000000000005 /* Sources */, F10000000000000000000004 /* Frameworks */, ); buildRules = (); dependencies = (); name = AmbientControlWidget; productName = AmbientControlWidget; productReference = B10000000000000000000011 /* AmbientControlWidget.appex */; productType = "com.apple.product-type.app-extension"; };
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		D10000000000000000000006 /* Project object */ = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 2600; TargetAttributes = {E10000000000000000000001 = {CreatedOnToolsVersion = 26.0; }; E10000000000000000000002 = {CreatedOnToolsVersion = 26.0; }; }; }; buildConfigurationList = G10000000000000000000003 /* Build configuration list for PBXProject "AmbientControl" */; compatibilityVersion = "Xcode 15.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base, ); mainGroup = D10000000000000000000001; productRefGroup = D10000000000000000000003 /* Products */; projectDirPath = ""; projectRoot = ""; targets = (E10000000000000000000001 /* AmbientControl */, E10000000000000000000002 /* AmbientControlWidget */, ); };
+/* End PBXProject section */
+
+/* Begin PBXTargetDependency section */
+		H10000000000000000000001 /* PBXTargetDependency */ = {isa = PBXTargetDependency; target = E10000000000000000000002 /* AmbientControlWidget */; targetProxy = C10000000000000000000001 /* PBXContainerItemProxy */; };
+/* End PBXTargetDependency section */
+
+/* Begin PBXSourcesBuildPhase section */
+		F10000000000000000000001 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000001 /* AmbientControlApp.swift in Sources */, A10000000000000000000002 /* BluetoothController.swift in Sources */, A10000000000000000000003 /* ContentView.swift in Sources */, ); runOnlyForDeploymentPostprocessing = 0; };
+		F10000000000000000000005 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000004 /* AmbientWidget.swift in Sources */, A10000000000000000000005 /* WidgetBLECommandSender.swift in Sources */, ); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		I10000000000000000000001 /* Debug Project */ = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; }; name = Debug; };
+		I10000000000000000000002 /* Release Project */ = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; }; name = Release; };
+		I10000000000000000000003 /* Debug App */ = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGNING_ALLOWED = NO; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = AmbientControl/App/Info.plist; IPHONEOS_DEPLOYMENT_TARGET = 17.0; PRODUCT_BUNDLE_IDENTIFIER = com.hazarikizler.AmbientControl; PRODUCT_NAME = "$(TARGET_NAME)"; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = 1; }; name = Debug; };
+		I10000000000000000000004 /* Release App */ = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGNING_ALLOWED = NO; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = AmbientControl/App/Info.plist; IPHONEOS_DEPLOYMENT_TARGET = 17.0; PRODUCT_BUNDLE_IDENTIFIER = com.hazarikizler.AmbientControl; PRODUCT_NAME = "$(TARGET_NAME)"; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = 1; }; name = Release; };
+		I10000000000000000000005 /* Debug Widget */ = {isa = XCBuildConfiguration; buildSettings = {APPLICATION_EXTENSION_API_ONLY = YES; CODE_SIGNING_ALLOWED = NO; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = AmbientControl/Widget/Info.plist; IPHONEOS_DEPLOYMENT_TARGET = 17.0; PRODUCT_BUNDLE_IDENTIFIER = com.hazarikizler.AmbientControl.Widget; PRODUCT_NAME = "$(TARGET_NAME)"; SDKROOT = iphoneos; SKIP_INSTALL = YES; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = 1; }; name = Debug; };
+		I10000000000000000000006 /* Release Widget */ = {isa = XCBuildConfiguration; buildSettings = {APPLICATION_EXTENSION_API_ONLY = YES; CODE_SIGNING_ALLOWED = NO; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = AmbientControl/Widget/Info.plist; IPHONEOS_DEPLOYMENT_TARGET = 17.0; PRODUCT_BUNDLE_IDENTIFIER = com.hazarikizler.AmbientControl.Widget; PRODUCT_NAME = "$(TARGET_NAME)"; SDKROOT = iphoneos; SKIP_INSTALL = YES; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = 1; }; name = Release; };
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		G10000000000000000000001 /* Build configuration list for PBXNativeTarget "AmbientControl" */ = {isa = XCConfigurationList; buildConfigurations = (I10000000000000000000003 /* Debug App */, I10000000000000000000004 /* Release App */, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		G10000000000000000000002 /* Build configuration list for PBXNativeTarget "AmbientControlWidget" */ = {isa = XCConfigurationList; buildConfigurations = (I10000000000000000000005 /* Debug Widget */, I10000000000000000000006 /* Release Widget */, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		G10000000000000000000003 /* Build configuration list for PBXProject "AmbientControl" */ = {isa = XCConfigurationList; buildConfigurations = (I10000000000000000000001 /* Debug Project */, I10000000000000000000002 /* Release Project */, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+/* End XCConfigurationList section */
+	};
+	rootObject = D10000000000000000000006 /* Project object */;
+}

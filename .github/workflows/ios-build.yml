@@ -1,0 +1,37 @@
+name: iOS build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-26
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Select Xcode 26
+        run: sudo xcode-select -s /Applications/Xcode_26.6.app/Contents/Developer
+
+      - name: Build for iOS Simulator
+        run: >-
+          xcodebuild
+          -project AmbientControl.xcodeproj
+          -scheme AmbientControl
+          -sdk iphonesimulator
+          -configuration Debug
+          -destination 'generic/platform=iOS Simulator'
+          -derivedDataPath build/DerivedData
+          CODE_SIGNING_ALLOWED=NO
+          build
+
+      - name: Upload simulator app
+        uses: actions/upload-artifact@v4
+        with:
+          name: AmbientControl-iOS-Simulator
+          path: build/DerivedData/Build/Products/Debug-iphonesimulator/AmbientControl.app
+          if-no-files-found: error
