@@ -18,6 +18,22 @@ Only touchscreen CarPlay systems support widget interaction. CarPlay placement a
 
 The GitHub Actions workflow runs on a GitHub-hosted macOS 26 runner. It builds the iOS Simulator app and also creates an unsigned iPhone `.ipa`. The iPhone package must be signed before iOS will install it.
 
+### TestFlight with Apple Developer Program
+
+The `testflight` job in `.github/workflows/ios-build.yml` is manual and does not upload on ordinary pushes. Before using it:
+
+1. In App Store Connect, create an app record using bundle ID `com.hazarikizler.AmbientControl`. The widget extension uses `com.hazarikizler.AmbientControl.Widget` and is embedded in the app.
+2. Create a **team** App Store Connect API key with access to the app and provisioning/signing. Save its Key ID, Issuer ID, and downloaded `.p8` file. Apple lets you download the private key only once; keep it private.
+3. In this repository's GitHub page, open **Settings > Secrets and variables > Actions** and add these repository secrets:
+   - `APPLE_TEAM_ID`: your 10-character Apple Developer team ID.
+   - `APP_STORE_CONNECT_KEY_ID`: the API key's Key ID.
+   - `APP_STORE_CONNECT_ISSUER_ID`: the API key's Issuer ID.
+   - `APP_STORE_CONNECT_KEY_P8`: the complete contents of the downloaded `.p8` file.
+4. In **Actions**, select **iOS build**, choose **Run workflow**, enable **Sign the app and upload it to TestFlight**, and start it. The upload job uses Xcode automatic signing with the API key; it does not store a certificate or profile in the repository.
+5. Wait for Apple's processing to finish in App Store Connect > the app > TestFlight. Add yourself as an internal tester, install Apple's TestFlight app on the iPhone, and accept the invitation to install the build.
+
+Do not put the `.p8` file or its contents in the project, an issue, or chat. The upload may fail until the app record and signing access are available to the API key. The TestFlight build and widget still need physical iPhone and vehicle testing.
+
 ### Free Windows test install
 
 1. Open the successful `iOS build` run in the repository's Actions tab and download the `AmbientControl-iPhone-Unsigned` artifact.
@@ -29,7 +45,7 @@ The GitHub Actions workflow runs on a GitHub-hosted macOS 26 runner. It builds t
 
 Sideloadly is a third-party sideloading tool, not an Apple distribution service. The unsigned iPhone package and its widget have not yet been installed on the target phone. Widget execution over CarPlay still requires in-car testing.
 
-For an iPhone install, Xcode must sign the app with an Apple development identity and a provisioning profile that includes the iPhone. TestFlight distribution requires Apple Developer Program membership. A GitHub Actions device build would need signing assets stored as protected repository secrets. This repository intentionally contains no signing material. First establish the simulator build, then choose a device installation route without purchasing a membership as part of this work.
+This repository intentionally contains no signing material. The optional TestFlight job signs and uploads only when manually selected and when its protected repository secrets are configured.
 
 ## Verification status
 
