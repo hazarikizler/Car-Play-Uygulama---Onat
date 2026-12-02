@@ -15,7 +15,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		C10000000000000000000001 /* PBXContainerItemProxy */ = {isa = PBXContainerItemProxy; containerPortal = D10000000000000000000001 /* Project object */; proxyType = 1; remoteGlobalIDString = E10000000000000000000002; remoteInfo = AmbientControlWidget; };
+		C10000000000000000000001 /* PBXContainerItemProxy */ = {isa = PBXContainerItemProxy; containerPortal = D10000000000000000000006 /* Project object */; proxyType = 1; remoteGlobalIDString = E10000000000000000000002; remoteInfo = AmbientControlWidget; };
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -82,3 +82,4 @@
 	};
 	rootObject = D10000000000000000000006 /* Project object */;
 }
+
