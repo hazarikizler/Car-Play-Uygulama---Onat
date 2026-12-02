@@ -27,21 +27,20 @@ struct ContentView: View {
 
     private var connectionCard: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Label(bluetooth.isConnected ? "Kontrolcü bağlı" : "Araç kontrolcüsü", systemImage: bluetooth.isConnected ? "dot.radiowaves.left.and.right" : "car.side")
+            Label(bluetooth.isConnected ? "KontrolcÃ¼ baÄŸlÄ±" : "AraÃ§ kontrolcÃ¼sÃ¼", systemImage: bluetooth.isConnected ? "dot.radiowaves.left.and.right" : "car.side")
                 .font(.headline)
             Text(bluetooth.status)
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
-                .accessibilityLiveRegion(.polite)
             HStack {
-                Button(bluetooth.isConnected ? "Bağlı" : "Bağlan") {
+                Button(bluetooth.isConnected ? "BaÄŸlÄ±" : "BaÄŸlan") {
                     bluetooth.scanAndConnect()
                 }
                 .buttonStyle(.borderedProminent)
                 .disabled(bluetooth.isConnected)
 
                 if bluetooth.isConnected {
-                    Button("Bağlantıyı kes") {
+                    Button("BaÄŸlantÄ±yÄ± kes") {
                         bluetooth.disconnect()
                     }
                     .buttonStyle(.bordered)
@@ -54,9 +53,9 @@ struct ContentView: View {
     }
 
     private var powerControls: some View {
-        controlSection("Işık") {
+        controlSection("IÅŸÄ±k") {
             HStack(spacing: 12) {
-                commandButton("Aç", symbol: "lightbulb.fill", command: .powerOn)
+                commandButton("AÃ§", symbol: "lightbulb.fill", command: .powerOn)
                 commandButton("Kapat", symbol: "lightbulb", command: .powerOff)
             }
         }
@@ -65,18 +64,18 @@ struct ContentView: View {
     private var colorControls: some View {
         controlSection("Renk") {
             HStack(spacing: 12) {
-                commandButton("Kırmızı", symbol: "circle.fill", command: .red, tint: .red)
+                commandButton("KÄ±rmÄ±zÄ±", symbol: "circle.fill", command: .red, tint: .red)
                 commandButton("Mavi", symbol: "circle.fill", command: .blue, tint: .blue)
             }
         }
     }
 
     private var brightnessControls: some View {
-        controlSection("Parlaklık") {
+        controlSection("ParlaklÄ±k") {
             HStack(spacing: 10) {
-                commandButton("Kapalı", symbol: "sun.min", command: .brightnessOff)
+                commandButton("KapalÄ±", symbol: "sun.min", command: .brightnessOff)
                 commandButton("Orta", symbol: "sun.max", command: .brightnessMedium)
-                commandButton("En yüksek", symbol: "sun.max.fill", command: .brightnessMaximum)
+                commandButton("En yÃ¼ksek", symbol: "sun.max.fill", command: .brightnessMaximum)
             }
         }
     }
@@ -110,3 +109,4 @@ struct ContentView: View {
         .disabled(!bluetooth.canWrite)
     }
 }
+
