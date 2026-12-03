@@ -54,6 +54,9 @@ enum AmbientSharedPreferences {
 
 private enum AmbientIntentExecution {
     @available(iOS 26.0, *)
+    static var allowedTargets: ExecutionTargets { .main }
+
+    @available(iOS 26.0, *)
     static var supportedModes: IntentModes { .background }
 }
 
@@ -63,6 +66,9 @@ struct SendAmbientCommandIntent: AppIntent {
     static var authenticationPolicy: IntentAuthenticationPolicy = .alwaysAllowed
 
     @Parameter(title: "Komut") var action: AmbientAction
+
+    @available(iOS 26.0, *)
+    static var allowedExecutionTargets: ExecutionTargets { AmbientIntentExecution.allowedTargets }
 
     @available(iOS 26.0, *)
     static var supportedModes: IntentModes { AmbientIntentExecution.supportedModes }
@@ -84,6 +90,9 @@ struct SetAmbientPowerIntent: AppIntent {
     @Parameter(title: "Açık") var isOn: Bool
 
     @available(iOS 26.0, *)
+    static var allowedExecutionTargets: ExecutionTargets { AmbientIntentExecution.allowedTargets }
+
+    @available(iOS 26.0, *)
     static var supportedModes: IntentModes { AmbientIntentExecution.supportedModes }
 
     init() { isOn = false }
@@ -102,6 +111,9 @@ struct AdjustAmbientBrightnessIntent: AppIntent {
     static var authenticationPolicy: IntentAuthenticationPolicy = .alwaysAllowed
 
     @Parameter(title: "Yön") var direction: Int
+
+    @available(iOS 26.0, *)
+    static var allowedExecutionTargets: ExecutionTargets { AmbientIntentExecution.allowedTargets }
 
     @available(iOS 26.0, *)
     static var supportedModes: IntentModes { AmbientIntentExecution.supportedModes }
