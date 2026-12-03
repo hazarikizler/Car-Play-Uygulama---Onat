@@ -82,7 +82,7 @@ final class BluetoothController: NSObject, ObservableObject {
     }
 
     func sendFromWidget(_ payload: String) async throws {
-        try await withCheckedThrowingContinuation { continuation in
+        try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
             guard pendingIntentContinuation == nil else {
                 continuation.resume(throwing: WidgetCommandError.busy)
                 return
@@ -268,3 +268,4 @@ private enum WidgetCommandError: LocalizedError {
         }
     }
 }
+
