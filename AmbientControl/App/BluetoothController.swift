@@ -100,7 +100,9 @@ final class BluetoothController: NSObject, ObservableObject {
                 writeWidgetPayload(payload, to: peripheral, characteristic: writeCharacteristic)
             } else if central.state == .poweredOn {
                 status = "Widget komutu için kontrolcü aranıyor"
-                central.scanForPeripherals(withServices: [serviceID])
+                // The foreground app scans without a UUID filter because this controller
+                // may not advertise FFE0. Keep the widget path identical so it can find it.
+                central.scanForPeripherals(withServices: nil)
             } else if central.state == .poweredOff || central.state == .unauthorized || central.state == .unsupported {
                 finishWidgetCommand(throwing: WidgetCommandError.bluetoothUnavailable)
             }
@@ -159,7 +161,7 @@ extension BluetoothController: CBCentralManagerDelegate {
         case .poweredOn:
             status = "Bağlanmaya hazır"
             if pendingIntentCommand != nil {
-                central.scanForPeripherals(withServices: [serviceID])
+                central.scanForPeripherals(withServices: nil)
             }
         case .poweredOff:
             status = "iPhone Bluetooth kapalı"
