@@ -1,8 +1,11 @@
 import CoreBluetooth
 import Combine
 import Foundation
+import WidgetKit
 
 final class BluetoothController: NSObject, ObservableObject {
+    static let shared = BluetoothController()
+
     enum Command: String, CaseIterable, Identifiable {
         case powerOn = "<0701>"
         case powerOff = "<0700>"
@@ -26,6 +29,9 @@ final class BluetoothController: NSObject, ObservableObject {
     private var central: CBCentralManager!
     private var peripheral: CBPeripheral?
     private var writeCharacteristic: CBCharacteristic?
+    private var pendingIntentCommand: String?
+    private var pendingIntentContinuation: CheckedContinuation<Void, Error>?
+    private var pendingIntentTimeout: DispatchWorkItem?
 
     override init() {
         super.init()
@@ -62,8 +68,81 @@ final class BluetoothController: NSObject, ObservableObject {
         }
 
         peripheral.writeValue(data, for: writeCharacteristic, type: .withoutResponse)
+        switch command {
+        case .powerOn: AmbientSharedPreferences.setRequestedPower(true)
+        case .powerOff: AmbientSharedPreferences.setRequestedPower(false)
+        case .brightnessOff: AmbientSharedPreferences.setRequestedBrightness(0)
+        case .brightnessMedium: AmbientSharedPreferences.setRequestedBrightness(5)
+        case .brightnessMaximum: AmbientSharedPreferences.setRequestedBrightness(9)
+        case .red, .blue: break
+        }
+        WidgetCenter.shared.reloadTimelines(ofKind: "AmbientControlWidget")
         lastCommand = command.rawValue
         status = "Komut gönderildi. Kontrolcü yanıtı alınmıyor."
+    }
+
+    func sendFromWidget(_ payload: String) async throws {
+        try await withCheckedThrowingContinuation { continuation in
+            guard pendingIntentContinuation == nil else {
+                continuation.resume(throwing: WidgetCommandError.busy)
+                return
+            }
+
+            pendingIntentCommand = payload
+            pendingIntentContinuation = continuation
+            let timeout = DispatchWorkItem { [weak self] in
+                self?.finishWidgetCommand(throwing: WidgetCommandError.timedOut)
+            }
+            pendingIntentTimeout = timeout
+            DispatchQueue.main.asyncAfter(deadline: .now() + 15, execute: timeout)
+
+            if canWrite, let peripheral, let writeCharacteristic {
+                writeWidgetPayload(payload, to: peripheral, characteristic: writeCharacteristic)
+            } else if central.state == .poweredOn {
+                status = "Widget komutu için kontrolcü aranıyor"
+                central.scanForPeripherals(withServices: [serviceID])
+            } else if central.state == .poweredOff || central.state == .unauthorized || central.state == .unsupported {
+                finishWidgetCommand(throwing: WidgetCommandError.bluetoothUnavailable)
+            }
+        }
+    }
+
+    private func writeWidgetPayload(_ payload: String, to peripheral: CBPeripheral, characteristic: CBCharacteristic) {
+        guard let data = payload.data(using: .ascii),
+              characteristic.properties.contains(.writeWithoutResponse),
+              data.count <= peripheral.maximumWriteValueLength(for: .withoutResponse) else {
+            finishWidgetCommand(throwing: WidgetCommandError.writeUnavailable)
+            return
+        }
+
+        peripheral.writeValue(data, for: characteristic, type: .withoutResponse)
+        switch payload {
+        case "<0701>": AmbientSharedPreferences.setRequestedPower(true)
+        case "<0700>": AmbientSharedPreferences.setRequestedPower(false)
+        case "<020000>": AmbientSharedPreferences.setRequestedBrightness(0)
+        case "<020005>": AmbientSharedPreferences.setRequestedBrightness(5)
+        case "<020009>": AmbientSharedPreferences.setRequestedBrightness(9)
+        default: break
+        }
+        lastCommand = payload
+        status = "Widget komutu gönderildi. Kontrolcü yanıtı alınmıyor."
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
+            self?.finishWidgetCommand()
+        }
+    }
+
+    private func finishWidgetCommand(throwing error: Error? = nil) {
+        guard let continuation = pendingIntentContinuation else { return }
+        pendingIntentContinuation = nil
+        pendingIntentCommand = nil
+        pendingIntentTimeout?.cancel()
+        pendingIntentTimeout = nil
+        central.stopScan()
+        if let error {
+            continuation.resume(throwing: error)
+        } else {
+            continuation.resume()
+        }
     }
 
     private func resetConnection() {
@@ -79,12 +158,18 @@ extension BluetoothController: CBCentralManagerDelegate {
         switch central.state {
         case .poweredOn:
             status = "Bağlanmaya hazır"
+            if pendingIntentCommand != nil {
+                central.scanForPeripherals(withServices: [serviceID])
+            }
         case .poweredOff:
             status = "iPhone Bluetooth kapalı"
+            finishWidgetCommand(throwing: WidgetCommandError.bluetoothUnavailable)
         case .unauthorized:
             status = "Bluetooth izni gerekli"
+            finishWidgetCommand(throwing: WidgetCommandError.bluetoothUnavailable)
         case .unsupported:
             status = "Bu iPhone BLE desteklemiyor"
+            finishWidgetCommand(throwing: WidgetCommandError.bluetoothUnavailable)
         case .resetting, .unknown:
             status = "Bluetooth hazırlanıyor"
         @unknown default:
@@ -117,11 +202,13 @@ extension BluetoothController: CBCentralManagerDelegate {
     func centralManager(_ central: CBCentralManager, didFailToConnect peripheral: CBPeripheral, error: Error?) {
         resetConnection()
         status = error.map { "Bağlantı kurulamadı: \($0.localizedDescription)" } ?? "Bağlantı kurulamadı"
+        finishWidgetCommand(throwing: error ?? WidgetCommandError.connectionFailed)
     }
 
     func centralManager(_ central: CBCentralManager, didDisconnectPeripheral peripheral: CBPeripheral, error: Error?) {
         resetConnection()
         status = error.map { "Bağlantı kesildi: \($0.localizedDescription)" } ?? "Bağlantı kesildi"
+        finishWidgetCommand(throwing: error ?? WidgetCommandError.connectionFailed)
     }
 }
 
@@ -130,6 +217,7 @@ extension BluetoothController: CBPeripheralDelegate {
         guard error == nil,
               let service = peripheral.services?.first(where: { $0.uuid == serviceID }) else {
             status = "FFE0 servisi bulunamadı"
+            finishWidgetCommand(throwing: error ?? WidgetCommandError.serviceMissing)
             return
         }
         status = "FFE1 karakteristiği aranıyor"
@@ -140,16 +228,43 @@ extension BluetoothController: CBPeripheralDelegate {
         guard error == nil,
               let characteristic = service.characteristics?.first(where: { $0.uuid == characteristicID }) else {
             status = "FFE1 karakteristiği bulunamadı"
+            finishWidgetCommand(throwing: error ?? WidgetCommandError.characteristicMissing)
             return
         }
 
         guard characteristic.properties.contains(.writeWithoutResponse) else {
             status = "FFE1 yanıtsız yazmayı desteklemiyor"
+            finishWidgetCommand(throwing: WidgetCommandError.writeUnavailable)
             return
         }
 
         writeCharacteristic = characteristic
         canWrite = true
         status = "Bağlı ve komut göndermeye hazır"
+        if let pendingIntentCommand {
+            writeWidgetPayload(pendingIntentCommand, to: peripheral, characteristic: characteristic)
+        }
+    }
+}
+
+private enum WidgetCommandError: LocalizedError {
+    case busy
+    case timedOut
+    case writeUnavailable
+    case bluetoothUnavailable
+    case connectionFailed
+    case serviceMissing
+    case characteristicMissing
+
+    var errorDescription: String? {
+        switch self {
+        case .busy: "Başka bir widget komutu sürüyor."
+        case .timedOut: "Kontrolcüye 15 saniye içinde bağlanılamadı."
+        case .writeUnavailable: "FFE1 karakteristiğine yazılamadı."
+        case .bluetoothUnavailable: "Bluetooth açık olmalı ve izni bulunmalı."
+        case .connectionFailed: "Kontrolcü bağlantısı kurulamadı."
+        case .serviceMissing: "FFE0 servisi bulunamadı."
+        case .characteristicMissing: "FFE1 karakteristiği bulunamadı."
+        }
     }
 }

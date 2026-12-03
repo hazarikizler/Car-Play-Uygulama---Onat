@@ -2,122 +2,6 @@ import AppIntents
 import SwiftUI
 import WidgetKit
 
-enum AmbientAction: String, AppEnum {
-    case powerOn
-    case powerOff
-    case red
-    case blue
-
-    static var typeDisplayRepresentation = TypeDisplayRepresentation(name: "Ambiyans komutu")
-    static var caseDisplayRepresentations: [AmbientAction: DisplayRepresentation] = [
-        .powerOn: "Işığı aç",
-        .powerOff: "Işığı kapat",
-        .red: "Kırmızı",
-        .blue: "Mavi"
-    ]
-
-    var payload: String {
-        switch self {
-        case .powerOn: "<0701>"
-        case .powerOff: "<0700>"
-        case .red: "<06ff0000>"
-        case .blue: "<060000ff>"
-        }
-    }
-}
-
-private enum WidgetPreferences {
-    static let powerKey = "widgetLastRequestedPower"
-    static let brightnessKey = "widgetLastRequestedBrightness"
-
-    static var requestedPower: Bool {
-        UserDefaults.standard.object(forKey: powerKey) as? Bool ?? false
-    }
-
-    static var requestedBrightness: Int {
-        UserDefaults.standard.object(forKey: brightnessKey) as? Int ?? 5
-    }
-}
-
-struct SendAmbientCommandIntent: AppIntent {
-    static var title: LocalizedStringResource = "Ambiyans rengini değiştir"
-    static var description = IntentDescription("Doğrulanmış Peugeot 308 ambiyans komutunu gönderir.")
-    static var authenticationPolicy: IntentAuthenticationPolicy = .alwaysAllowed
-
-    @Parameter(title: "Komut") var action: AmbientAction
-
-    init() {
-        action = .red
-    }
-
-    init(action: AmbientAction) {
-        self.action = action
-    }
-
-    func perform() async throws -> some IntentResult & ProvidesDialog {
-        try await WidgetBLECommandSender.send(action.payload)
-        return .result(dialog: "Komut gönderildi. Kontrolcü yanıtı alınmıyor.")
-    }
-}
-
-struct SetAmbientPowerIntent: AppIntent {
-    static var title: LocalizedStringResource = "Ambiyans ışığını aç veya kapat"
-    static var authenticationPolicy: IntentAuthenticationPolicy = .alwaysAllowed
-
-    @Parameter(title: "Açık") var isOn: Bool
-
-    init() {
-        isOn = false
-    }
-
-    init(isOn: Bool) {
-        self.isOn = isOn
-    }
-
-    func perform() async throws -> some IntentResult {
-        let command = isOn ? AmbientAction.powerOn.payload : AmbientAction.powerOff.payload
-        try await WidgetBLECommandSender.send(command)
-        UserDefaults.standard.set(isOn, forKey: WidgetPreferences.powerKey)
-        return .result()
-    }
-}
-
-struct AdjustAmbientBrightnessIntent: AppIntent {
-    static var title: LocalizedStringResource = "Ambiyans parlaklığını ayarla"
-    static var authenticationPolicy: IntentAuthenticationPolicy = .alwaysAllowed
-
-    @Parameter(title: "Yön") var direction: Int
-
-    init() {
-        direction = 1
-    }
-
-    init(direction: Int) {
-        self.direction = direction
-    }
-
-    func perform() async throws -> some IntentResult {
-        let current = WidgetPreferences.requestedBrightness
-        let next: Int
-        if direction < 0 {
-            next = current > 5 ? 5 : 0
-        } else {
-            next = current < 5 ? 5 : 9
-        }
-
-        let command: String
-        switch next {
-        case 0: command = "<020000>"
-        case 5: command = "<020005>"
-        default: command = "<020009>"
-        }
-
-        try await WidgetBLECommandSender.send(command)
-        UserDefaults.standard.set(next, forKey: WidgetPreferences.brightnessKey)
-        return .result()
-    }
-}
-
 struct AmbientWidgetEntry: TimelineEntry {
     let date: Date
     let requestedPower: Bool
@@ -140,8 +24,8 @@ struct AmbientWidgetProvider: TimelineProvider {
     private func currentEntry() -> AmbientWidgetEntry {
         AmbientWidgetEntry(
             date: .now,
-            requestedPower: WidgetPreferences.requestedPower,
-            requestedBrightness: WidgetPreferences.requestedBrightness
+            requestedPower: AmbientSharedPreferences.requestedPower,
+            requestedBrightness: AmbientSharedPreferences.requestedBrightness
         )
     }
 }
