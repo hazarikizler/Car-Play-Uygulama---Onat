@@ -52,14 +52,6 @@ enum AmbientSharedPreferences {
     }
 }
 
-private enum AmbientIntentExecution {
-    @available(iOS 26.0, *)
-    static var allowedTargets: ExecutionTargets { .main }
-
-    @available(iOS 26.0, *)
-    static var supportedModes: IntentModes { .background }
-}
-
 struct SendAmbientCommandIntent: AppIntent {
     static var title: LocalizedStringResource = "Ambiyans rengini değiştir"
     static var description = IntentDescription("Doğrulanmış Peugeot 308 ambiyans komutunu gönderir.")
@@ -68,10 +60,7 @@ struct SendAmbientCommandIntent: AppIntent {
     @Parameter(title: "Komut") var action: AmbientAction
 
     @available(iOS 26.0, *)
-    static var allowedExecutionTargets: ExecutionTargets { AmbientIntentExecution.allowedTargets }
-
-    @available(iOS 26.0, *)
-    static var supportedModes: IntentModes { AmbientIntentExecution.supportedModes }
+    static var supportedModes: IntentModes { .background }
 
     init() { action = .red }
     init(action: AmbientAction) { self.action = action }
@@ -90,10 +79,7 @@ struct SetAmbientPowerIntent: AppIntent {
     @Parameter(title: "Açık") var isOn: Bool
 
     @available(iOS 26.0, *)
-    static var allowedExecutionTargets: ExecutionTargets { AmbientIntentExecution.allowedTargets }
-
-    @available(iOS 26.0, *)
-    static var supportedModes: IntentModes { AmbientIntentExecution.supportedModes }
+    static var supportedModes: IntentModes { .background }
 
     init() { isOn = false }
     init(isOn: Bool) { self.isOn = isOn }
@@ -113,10 +99,7 @@ struct AdjustAmbientBrightnessIntent: AppIntent {
     @Parameter(title: "Yön") var direction: Int
 
     @available(iOS 26.0, *)
-    static var allowedExecutionTargets: ExecutionTargets { AmbientIntentExecution.allowedTargets }
-
-    @available(iOS 26.0, *)
-    static var supportedModes: IntentModes { AmbientIntentExecution.supportedModes }
+    static var supportedModes: IntentModes { .background }
 
     init() { direction = 1 }
     init(direction: Int) { self.direction = direction }
