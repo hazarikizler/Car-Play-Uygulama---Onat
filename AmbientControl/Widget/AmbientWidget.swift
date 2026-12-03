@@ -263,7 +263,7 @@ private struct CarbonPowerToggleStyle: ToggleStyle {
                 }
                 .contentShape(Capsule())
                 .onTapGesture {
-                    configuration.isOn.wrappedValue.toggle()
+                    configuration.isOn.toggle()
                 }
         }
         .frame(maxWidth: .infinity, alignment: .center)
