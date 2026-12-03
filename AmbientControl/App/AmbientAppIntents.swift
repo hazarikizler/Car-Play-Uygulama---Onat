@@ -84,11 +84,15 @@ struct SetAmbientPowerIntent: AppIntent {
     init() { isOn = false }
     init(isOn: Bool) { self.isOn = isOn }
 
-    func perform() async throws -> some IntentResult {
-        try await BluetoothController.shared.sendFromWidget(isOn ? AmbientAction.powerOn.payload : AmbientAction.powerOff.payload)
-        AmbientSharedPreferences.setRequestedPower(isOn)
-        WidgetCenter.shared.reloadTimelines(ofKind: "AmbientControlWidget")
-        return .result()
+    func perform() async throws -> some IntentResult & ProvidesDialog {
+        do {
+            try await BluetoothController.shared.sendFromWidget(isOn ? AmbientAction.powerOn.payload : AmbientAction.powerOff.payload)
+            AmbientSharedPreferences.setRequestedPower(isOn)
+            WidgetCenter.shared.reloadTimelines(ofKind: "AmbientControlWidget")
+            return .result(dialog: "Açma veya kapatma komutu gönderildi.")
+        } catch {
+            return .result(dialog: "Komut gönderilemedi: \(error.localizedDescription)")
+        }
     }
 }
 
@@ -104,7 +108,7 @@ struct AdjustAmbientBrightnessIntent: AppIntent {
     init() { direction = 1 }
     init(direction: Int) { self.direction = direction }
 
-    func perform() async throws -> some IntentResult {
+    func perform() async throws -> some IntentResult & ProvidesDialog {
         let current = AmbientSharedPreferences.requestedBrightness
         let next = direction < 0 ? (current > 5 ? 5 : 0) : (current < 5 ? 5 : 9)
         let command = switch next {
@@ -113,10 +117,14 @@ struct AdjustAmbientBrightnessIntent: AppIntent {
         default: "<020009>"
         }
 
-        try await BluetoothController.shared.sendFromWidget(command)
-        AmbientSharedPreferences.setRequestedBrightness(next)
-        WidgetCenter.shared.reloadTimelines(ofKind: "AmbientControlWidget")
-        return .result()
+        do {
+            try await BluetoothController.shared.sendFromWidget(command)
+            AmbientSharedPreferences.setRequestedBrightness(next)
+            WidgetCenter.shared.reloadTimelines(ofKind: "AmbientControlWidget")
+            return .result(dialog: "Parlaklık komutu gönderildi.")
+        } catch {
+            return .result(dialog: "Parlaklık değiştirilemedi: \(error.localizedDescription)")
+        }
     }
 }
 
