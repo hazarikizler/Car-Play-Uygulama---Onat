@@ -10,11 +10,11 @@ The app does not scan continuously in the background. Widget App Intents support
 
 Apple documents interactive widgets in CarPlay on iOS 26. The widget uses the small system widget family and provides one-tap on, off, six color choices, and brightness controls. It does not add a CarPlay app category or touch vehicle safety functions. The driver must add the widget for the vehicle in iPhone Settings under General and CarPlay.
 
-The App Intent code is included in both targets and supports background execution. The app and widget share last-requested state through an App Group. Explicit App Intent execution-target selection is not available with the current iOS 26 SDK; iOS selects an available process. The locked-screen policy does not guarantee that Bluetooth will be available or that a short-lived BLE connection will finish. Real behavior needs verification with the target iPhone, iOS version, car display, and controller.
+The App Intent code is included in both targets and supports background execution. The app and widget share last-requested state through an App Group. Explicit App Intent execution-target selection is not available with the current iOS 26 SDK; iOS selects an available process. The owner has physically confirmed the app and widget controls with the target iPhone, CarPlay display, and controller.
 
 ## Command verification status
 
-The verified set is on `<0701>`, off `<0700>`, red `<06ff0000>`, blue `<060000ff>`, and brightness values `<020000>`, `<020005>`, and `<020009>`. The added RGB values for green, purple, pink, and white follow the apparent `<06RRGGBB>` pattern; brightness steps assume `<0200NN>` where `NN` is the hexadecimal level from 00 to 09. Those additional values are proposed and must not be treated as confirmed until the lights are observed in the vehicle.
+The owner has verified the complete command set in the vehicle: on `<0701>`, off `<0700>`, red `<06ff0000>`, blue `<060000ff>`, green `<0600ff00>`, purple `<06800080>`, pink `<06ff69b4>`, and white `<06ffffff>`. Brightness uses `<0200NN>`, where `NN` is the two-digit hexadecimal level from `00` to `09`; the owner has confirmed all ten levels, including `<020000>`, `<020005>`, and `<020009>`.
 
 Only touchscreen CarPlay systems support widget interaction. CarPlay placement and availability depend on vehicle and iOS support. The widget is limited to small, glanceable controls.
 

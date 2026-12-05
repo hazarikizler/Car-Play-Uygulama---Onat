@@ -7,10 +7,10 @@ An iPhone app for controlling the verified ambient-light functions of the Peugeo
 - Scans for `ATW-FWD-89E1` and connects over BLE.
 - Discovers service `FFE0` and characteristic `FFE1`.
 - Checks that `FFE1` advertises write without response before enabling controls.
-- Sends the previously confirmed ASCII commands and exposes additional RGB colors and brightness levels for vehicle verification.
+- Sends the vehicle-tested ASCII commands for power, six colors, and ten brightness levels.
 - Shows that a command was sent without claiming that the controller acknowledged it.
 
-CarPlay widget support is included as an iOS 26 small interactive widget. Its button actions make a fresh BLE connection. The original controls are verified; the added colors and intermediate brightness levels are awaiting vehicle verification.
+CarPlay widget support is included as an iOS 26 small interactive widget. Its button actions make a fresh BLE connection. The owner has confirmed that all color and brightness controls work in the vehicle.
 
 ## Build and TestFlight on GitHub Actions
 
@@ -32,21 +32,15 @@ The simulator artifact cannot be installed on an iPhone. With the paid Apple Dev
 | Off | `<0700>` |
 | Red | `<06ff0000>` |
 | Blue | `<060000ff>` |
-| Brightness off | `<020000>` |
-| Medium brightness | `<020005>` |
-| Maximum brightness | `<020009>` |
-
-## Additional controls awaiting vehicle verification
-
-The following values are enabled as a proposed RGB encoding based on the confirmed red and blue payloads. Green, purple, pink, and white have not yet been confirmed on this controller. Brightness is exposed as ten steps using `<0200NN>`; only `00`, `05`, and `09` are confirmed, while the intermediate levels remain unverified.
-
-| Control | Proposed ASCII payload |
-| --- | --- |
 | Green | `<0600ff00>` |
 | Purple | `<06800080>` |
 | Pink | `<06ff69b4>` |
 | White | `<06ffffff>` |
-| Brightness steps 0–9 | `<0200NN>` with `NN` as a two-digit hexadecimal level |
+| Brightness off | `<020000>` |
+| Medium brightness | `<020005>` |
+| Maximum brightness | `<020009>` |
+
+The brightness control supports ten steps, encoded as `<0200NN>` with `NN` set to the two-digit hexadecimal level from `00` through `09`. The owner has confirmed all colors and brightness steps in the vehicle.
 
 More detail about CarPlay, App Intents, Bluetooth write semantics, and signing is in [`docs/BUILD-AND-CARPLAY.md`](docs/BUILD-AND-CARPLAY.md).
 
