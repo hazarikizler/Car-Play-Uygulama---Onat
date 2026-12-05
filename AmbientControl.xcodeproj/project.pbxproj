@@ -15,6 +15,8 @@
 		A10000000000000000000008 /* AmbientAppIntents.swift in App Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000013 /* AmbientAppIntents.swift */; };
 		A10000000000000000000010 /* AmbientAppIntents.swift in Widget Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000015 /* AmbientAppIntents.swift for widget */; };
 		A10000000000000000000011 /* BluetoothController.swift in Widget Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000014 /* BluetoothController.swift for widget */; };
+		A10000000000000000000012 /* App PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000016 /* App PrivacyInfo.xcprivacy */; };
+		A10000000000000000000013 /* Widget PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000017 /* Widget PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -37,6 +39,8 @@
 		B10000000000000000000013 /* AmbientAppIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AmbientAppIntents.swift; sourceTree = "<group>"; };
 		B10000000000000000000014 /* BluetoothController.swift for widget */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AmbientControl/App/BluetoothController.swift; sourceTree = SOURCE_ROOT; };
 		B10000000000000000000015 /* AmbientAppIntents.swift for widget */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AmbientControl/App/AmbientAppIntents.swift; sourceTree = SOURCE_ROOT; };
+		B10000000000000000000016 /* App PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		B10000000000000000000017 /* Widget PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -48,13 +52,13 @@
 		D10000000000000000000001 = {isa = PBXGroup; children = (D10000000000000000000002 /* AmbientControl */, D10000000000000000000003 /* Products */, ); sourceTree = "<group>"; };
 		D10000000000000000000002 /* AmbientControl */ = {isa = PBXGroup; path = AmbientControl; sourceTree = "<group>"; children = (D10000000000000000000004 /* App */, D10000000000000000000005 /* Widget */, ); };
 		D10000000000000000000003 /* Products */ = {isa = PBXGroup; name = Products; sourceTree = "<group>"; children = (B10000000000000000000008 /* AmbientControl.app */, B10000000000000000000011 /* AmbientControlWidget.appex */, ); };
-		D10000000000000000000004 /* App */ = {isa = PBXGroup; path = App; sourceTree = "<group>"; children = (B10000000000000000000001 /* AmbientControlApp.swift */, B10000000000000000000002 /* BluetoothController.swift */, B10000000000000000000003 /* ContentView.swift */, B10000000000000000000006 /* AppInfo.plist */, B10000000000000000000012 /* Assets.xcassets */, B10000000000000000000013 /* AmbientAppIntents.swift */, ); };
-		D10000000000000000000005 /* Widget */ = {isa = PBXGroup; path = Widget; sourceTree = "<group>"; children = (B10000000000000000000004 /* AmbientWidget.swift */, B10000000000000000000015 /* AmbientAppIntents.swift for widget */, B10000000000000000000014 /* BluetoothController.swift for widget */, ); };
+		D10000000000000000000004 /* App */ = {isa = PBXGroup; path = App; sourceTree = "<group>"; children = (B10000000000000000000001 /* AmbientControlApp.swift */, B10000000000000000000002 /* BluetoothController.swift */, B10000000000000000000003 /* ContentView.swift */, B10000000000000000000006 /* AppInfo.plist */, B10000000000000000000012 /* Assets.xcassets */, B10000000000000000000013 /* AmbientAppIntents.swift */, B10000000000000000000016 /* App PrivacyInfo.xcprivacy */, ); };
+		D10000000000000000000005 /* Widget */ = {isa = PBXGroup; path = Widget; sourceTree = "<group>"; children = (B10000000000000000000004 /* AmbientWidget.swift */, B10000000000000000000015 /* AmbientAppIntents.swift for widget */, B10000000000000000000014 /* BluetoothController.swift for widget */, B10000000000000000000017 /* Widget PrivacyInfo.xcprivacy */, ); };
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
 		E10000000000000000000001 /* AmbientControl */ = {isa = PBXNativeTarget; buildConfigurationList = G10000000000000000000001 /* Build configuration list for PBXNativeTarget "AmbientControl" */; buildPhases = (F10000000000000000000001 /* Sources */, F10000000000000000000003 /* Frameworks */, F10000000000000000000006 /* Resources */, F10000000000000000000002 /* Embed App Extensions */, ); buildRules = (); dependencies = (H10000000000000000000001 /* PBXTargetDependency */, ); name = AmbientControl; productName = AmbientControl; productReference = B10000000000000000000008 /* AmbientControl.app */; productType = "com.apple.product-type.application"; };
-		E10000000000000000000002 /* AmbientControlWidget */ = {isa = PBXNativeTarget; buildConfigurationList = G10000000000000000000002 /* Build configuration list for PBXNativeTarget "AmbientControlWidget" */; buildPhases = (F10000000000000000000005 /* Sources */, F10000000000000000000004 /* Frameworks */, ); buildRules = (); dependencies = (); name = AmbientControlWidget; productName = AmbientControlWidget; productReference = B10000000000000000000011 /* AmbientControlWidget.appex */; productType = "com.apple.product-type.app-extension"; };
+		E10000000000000000000002 /* AmbientControlWidget */ = {isa = PBXNativeTarget; buildConfigurationList = G10000000000000000000002 /* Build configuration list for PBXNativeTarget "AmbientControlWidget" */; buildPhases = (F10000000000000000000005 /* Sources */, F10000000000000000000004 /* Frameworks */, F10000000000000000000007 /* Resources */, ); buildRules = (); dependencies = (); name = AmbientControlWidget; productName = AmbientControlWidget; productReference = B10000000000000000000011 /* AmbientControlWidget.appex */; productType = "com.apple.product-type.app-extension"; };
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -68,7 +72,8 @@
 /* Begin PBXSourcesBuildPhase section */
 		F10000000000000000000001 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000001 /* AmbientControlApp.swift in Sources */, A10000000000000000000002 /* BluetoothController.swift in Sources */, A10000000000000000000003 /* ContentView.swift in Sources */, A10000000000000000000008 /* AmbientAppIntents.swift in App Sources */, ); runOnlyForDeploymentPostprocessing = 0; };
 		F10000000000000000000005 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000004 /* AmbientWidget.swift in Sources */, A10000000000000000000010 /* AmbientAppIntents.swift in Widget Sources */, A10000000000000000000011 /* BluetoothController.swift in Widget Sources */, ); runOnlyForDeploymentPostprocessing = 0; };
-		F10000000000000000000006 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000007 /* Assets.xcassets in Resources */, ); runOnlyForDeploymentPostprocessing = 0; };
+		F10000000000000000000006 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000007 /* Assets.xcassets in Resources */, A10000000000000000000012 /* App PrivacyInfo.xcprivacy in Resources */, ); runOnlyForDeploymentPostprocessing = 0; };
+		F10000000000000000000007 /* Widget Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000013 /* Widget PrivacyInfo.xcprivacy in Resources */, ); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
