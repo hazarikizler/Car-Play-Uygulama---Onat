@@ -7,10 +7,10 @@ An iPhone app for controlling the verified ambient-light functions of the Peugeo
 - Scans for `ATW-FWD-89E1` and connects over BLE.
 - Discovers service `FFE0` and characteristic `FFE1`.
 - Checks that `FFE1` advertises write without response before enabling controls.
-- Sends only the ASCII commands already confirmed in the car.
+- Sends the previously confirmed ASCII commands and exposes additional RGB colors and brightness levels for vehicle verification.
 - Shows that a command was sent without claiming that the controller acknowledged it.
 
-CarPlay widget support is included as an iOS 26 small interactive widget. Its button actions make a fresh BLE connection and use the same verified commands. CarPlay and locked-phone behavior still require testing in the target vehicle and iPhone.
+CarPlay widget support is included as an iOS 26 small interactive widget. Its button actions make a fresh BLE connection. The original controls are verified; the added colors and intermediate brightness levels are awaiting vehicle verification.
 
 ## Build and TestFlight on GitHub Actions
 
@@ -35,6 +35,18 @@ The simulator artifact cannot be installed on an iPhone. With the paid Apple Dev
 | Brightness off | `<020000>` |
 | Medium brightness | `<020005>` |
 | Maximum brightness | `<020009>` |
+
+## Additional controls awaiting vehicle verification
+
+The following values are enabled as a proposed RGB encoding based on the confirmed red and blue payloads. Green, purple, pink, and white have not yet been confirmed on this controller. Brightness is exposed as ten steps using `<0200NN>`; only `00`, `05`, and `09` are confirmed, while the intermediate levels remain unverified.
+
+| Control | Proposed ASCII payload |
+| --- | --- |
+| Green | `<0600ff00>` |
+| Purple | `<06800080>` |
+| Pink | `<06ff69b4>` |
+| White | `<06ffffff>` |
+| Brightness steps 0–9 | `<0200NN>` with `NN` as a two-digit hexadecimal level |
 
 More detail about CarPlay, App Intents, Bluetooth write semantics, and signing is in [`docs/BUILD-AND-CARPLAY.md`](docs/BUILD-AND-CARPLAY.md).
 

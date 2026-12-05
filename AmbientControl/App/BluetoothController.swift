@@ -11,6 +11,10 @@ final class BluetoothController: NSObject, ObservableObject {
         case powerOff = "<0700>"
         case red = "<06ff0000>"
         case blue = "<060000ff>"
+        case green = "<0600ff00>"
+        case purple = "<06800080>"
+        case pink = "<06ff69b4>"
+        case white = "<06ffffff>"
         case brightnessOff = "<020000>"
         case brightnessMedium = "<020005>"
         case brightnessMaximum = "<020009>"
@@ -22,6 +26,7 @@ final class BluetoothController: NSObject, ObservableObject {
     @Published private(set) var isConnected = false
     @Published private(set) var canWrite = false
     @Published private(set) var lastCommand = ""
+    @Published private(set) var brightnessLevel = 5
 
     private let peripheralName = "ATW-FWD-89E1"
     private let serviceID = CBUUID(string: "FFE0")
@@ -35,6 +40,7 @@ final class BluetoothController: NSObject, ObservableObject {
 
     override init() {
         super.init()
+        brightnessLevel = AmbientSharedPreferences.requestedBrightness
         central = CBCentralManager(delegate: self, queue: .main)
     }
 
@@ -54,10 +60,25 @@ final class BluetoothController: NSObject, ObservableObject {
     }
 
     func send(_ command: Command) {
+        let brightness: Int? = switch command {
+        case .brightnessOff: 0
+        case .brightnessMedium: 5
+        case .brightnessMaximum: 9
+        default: nil
+        }
+        sendPayload(command.rawValue, brightness: brightness)
+    }
+
+    func sendBrightness(_ level: Int) {
+        guard (0...9).contains(level) else { return }
+        sendPayload(AmbientSharedPreferences.brightnessPayload(level), brightness: level)
+    }
+
+    private func sendPayload(_ payload: String, brightness: Int? = nil) {
         guard isConnected, canWrite,
               let peripheral,
               let writeCharacteristic,
-              let data = command.rawValue.data(using: .ascii) else {
+              let data = payload.data(using: .ascii) else {
             status = "FFE1 yazmaya hazır değil"
             return
         }
@@ -68,16 +89,14 @@ final class BluetoothController: NSObject, ObservableObject {
         }
 
         peripheral.writeValue(data, for: writeCharacteristic, type: .withoutResponse)
-        switch command {
-        case .powerOn: AmbientSharedPreferences.setRequestedPower(true)
-        case .powerOff: AmbientSharedPreferences.setRequestedPower(false)
-        case .brightnessOff: AmbientSharedPreferences.setRequestedBrightness(0)
-        case .brightnessMedium: AmbientSharedPreferences.setRequestedBrightness(5)
-        case .brightnessMaximum: AmbientSharedPreferences.setRequestedBrightness(9)
-        case .red, .blue: break
+        if payload == Command.powerOn.rawValue { AmbientSharedPreferences.setRequestedPower(true) }
+        if payload == Command.powerOff.rawValue { AmbientSharedPreferences.setRequestedPower(false) }
+        if let brightness {
+            brightnessLevel = brightness
+            AmbientSharedPreferences.setRequestedBrightness(brightness)
         }
         WidgetCenter.shared.reloadTimelines(ofKind: "AmbientControlWidget")
-        lastCommand = command.rawValue
+        lastCommand = payload
         status = "Komut gönderildi. Kontrolcü yanıtı alınmıyor."
     }
 
@@ -118,13 +137,12 @@ final class BluetoothController: NSObject, ObservableObject {
         }
 
         peripheral.writeValue(data, for: characteristic, type: .withoutResponse)
-        switch payload {
-        case "<0701>": AmbientSharedPreferences.setRequestedPower(true)
-        case "<0700>": AmbientSharedPreferences.setRequestedPower(false)
-        case "<020000>": AmbientSharedPreferences.setRequestedBrightness(0)
-        case "<020005>": AmbientSharedPreferences.setRequestedBrightness(5)
-        case "<020009>": AmbientSharedPreferences.setRequestedBrightness(9)
-        default: break
+        if payload == Command.powerOn.rawValue { AmbientSharedPreferences.setRequestedPower(true) }
+        if payload == Command.powerOff.rawValue { AmbientSharedPreferences.setRequestedPower(false) }
+        if payload.hasPrefix("<0200"), payload.hasSuffix(">"),
+           let level = Int(payload.dropFirst(5).dropLast(), radix: 16), (0...9).contains(level) {
+            brightnessLevel = level
+            AmbientSharedPreferences.setRequestedBrightness(level)
         }
         lastCommand = payload
         status = "Widget komutu gönderildi. Kontrolcü yanıtı alınmıyor."

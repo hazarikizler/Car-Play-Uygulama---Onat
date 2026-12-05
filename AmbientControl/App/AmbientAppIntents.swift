@@ -7,13 +7,21 @@ enum AmbientAction: String, AppEnum {
     case powerOff
     case red
     case blue
+    case green
+    case purple
+    case pink
+    case white
 
     static var typeDisplayRepresentation = TypeDisplayRepresentation(name: "Ambiyans komutu")
     static var caseDisplayRepresentations: [AmbientAction: DisplayRepresentation] = [
         .powerOn: "Işığı aç",
         .powerOff: "Işığı kapat",
         .red: "Kırmızı",
-        .blue: "Mavi"
+        .blue: "Mavi",
+        .green: "Yeşil",
+        .purple: "Mor",
+        .pink: "Pembe",
+        .white: "Beyaz"
     ]
 
     var payload: String {
@@ -22,6 +30,10 @@ enum AmbientAction: String, AppEnum {
         case .powerOff: "<0700>"
         case .red: "<06ff0000>"
         case .blue: "<060000ff>"
+        case .green: "<0600ff00>"
+        case .purple: "<06800080>"
+        case .pink: "<06ff69b4>"
+        case .white: "<06ffffff>"
         }
     }
 }
@@ -40,7 +52,7 @@ enum AmbientSharedPreferences {
     }
 
     static var requestedBrightness: Int {
-        defaults.object(forKey: brightnessKey) as? Int ?? 5
+        min(9, max(0, defaults.object(forKey: brightnessKey) as? Int ?? 5))
     }
 
     static func setRequestedPower(_ isOn: Bool) {
@@ -48,13 +60,17 @@ enum AmbientSharedPreferences {
     }
 
     static func setRequestedBrightness(_ brightness: Int) {
-        defaults.set(brightness, forKey: brightnessKey)
+        defaults.set(min(9, max(0, brightness)), forKey: brightnessKey)
+    }
+
+    static func brightnessPayload(_ brightness: Int) -> String {
+        String(format: "<0200%02X>", min(9, max(0, brightness)))
     }
 }
 
 struct SendAmbientCommandIntent: AppIntent {
     static var title: LocalizedStringResource = "Ambiyans rengini değiştir"
-    static var description = IntentDescription("Doğrulanmış Peugeot 308 ambiyans komutunu gönderir.")
+    static var description = IntentDescription("Peugeot 308 ambiyans komutunu gönderir.")
     static var authenticationPolicy: IntentAuthenticationPolicy = .alwaysAllowed
 
     @Parameter(title: "Komut") var action: AmbientAction
@@ -110,12 +126,8 @@ struct AdjustAmbientBrightnessIntent: AppIntent {
 
     func perform() async throws -> some IntentResult & ProvidesDialog {
         let current = AmbientSharedPreferences.requestedBrightness
-        let next = direction < 0 ? (current > 5 ? 5 : 0) : (current < 5 ? 5 : 9)
-        let command = switch next {
-        case 0: "<020000>"
-        case 5: "<020005>"
-        default: "<020009>"
-        }
+        let next = min(9, max(0, current + direction.signum()))
+        let command = AmbientSharedPreferences.brightnessPayload(next)
 
         do {
             try await BluetoothController.shared.sendFromWidget(command)

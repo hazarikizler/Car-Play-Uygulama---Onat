@@ -41,13 +41,13 @@ struct AmbientWidgetView: View {
         VStack(spacing: 15) {
             powerControl
 
-            HStack(spacing: 8) {
+            HStack(spacing: 4) {
                 colorDot(.red, action: .red, label: "Kırmızı")
                 colorDot(Color(red: 0.18, green: 0.48, blue: 1.0), action: .blue, label: "Mavi")
-                colorDot(.green, action: nil, label: "Yeşil; komutu henüz doğrulanmadı")
-                colorDot(.purple, action: nil, label: "Mor; komutu henüz doğrulanmadı")
-                colorDot(.pink, action: nil, label: "Pembe; komutu henüz doğrulanmadı")
-                colorDot(.white, action: nil, label: "Beyaz; komutu henüz doğrulanmadı")
+                colorDot(.green, action: .green, label: "Yeşil")
+                colorDot(Color(red: 0.50, green: 0, blue: 0.50), action: .purple, label: "Mor")
+                colorDot(Color(red: 1, green: 0.41, blue: 0.71), action: .pink, label: "Pembe")
+                colorDot(.white, action: .white, label: "Beyaz")
             }
 
             brightnessControl
@@ -105,7 +105,7 @@ struct AmbientWidgetView: View {
     private func colorDot(_ color: Color, action: AmbientAction?, label: String) -> some View {
         let dot = Circle()
             .fill(color)
-            .frame(width: 17, height: 17)
+            .frame(width: 14, height: 14)
             .overlay {
                 Circle().strokeBorder(.white.opacity(0.5), lineWidth: 0.75)
             }
@@ -113,7 +113,7 @@ struct AmbientWidgetView: View {
         if let action {
             Button(intent: SendAmbientCommandIntent(action: action)) {
                 dot
-                    .padding(3)
+                    .padding(2)
                     .contentShape(Circle())
             }
             .buttonStyle(.plain)
@@ -237,3 +237,4 @@ struct AmbientControlWidget: Widget {
         .supportedFamilies([.systemSmall])
     }
 }
+

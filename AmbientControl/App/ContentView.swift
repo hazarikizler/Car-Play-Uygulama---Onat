@@ -10,6 +10,7 @@ private enum AmbientStyle {
 
 struct ContentView: View {
     @ObservedObject var bluetooth: BluetoothController
+    @State private var brightnessSelection = 5.0
 
     var body: some View {
         NavigationStack {
@@ -41,6 +42,12 @@ struct ContentView: View {
             .toolbar(.hidden, for: .navigationBar)
         }
         .preferredColorScheme(.dark)
+        .onAppear {
+            brightnessSelection = Double(bluetooth.brightnessLevel)
+        }
+        .onChange(of: bluetooth.brightnessLevel) { _, level in
+            brightnessSelection = Double(level)
+        }
     }
 
     private var header: some View {
@@ -172,9 +179,19 @@ struct ContentView: View {
     private var colorSection: some View {
         VStack(alignment: .leading, spacing: 13) {
             sectionHeading("Renk", caption: "Bir tonu seç")
-            HStack(spacing: 12) {
-                colorButton("Kırmızı", subtitle: "Sportif", color: .red, command: .red)
-                colorButton("Mavi", subtitle: "Sakin", color: Color(red: 0.20, green: 0.52, blue: 1.0), command: .blue)
+            VStack(spacing: 12) {
+                HStack(spacing: 12) {
+                    colorButton("Kırmızı", color: .red, command: .red)
+                    colorButton("Mavi", color: Color(red: 0.20, green: 0.52, blue: 1.0), command: .blue)
+                }
+                HStack(spacing: 12) {
+                    colorButton("Yeşil", color: .green, command: .green)
+                    colorButton("Mor", color: Color(red: 0.50, green: 0, blue: 0.50), command: .purple)
+                }
+                HStack(spacing: 12) {
+                    colorButton("Pembe", color: Color(red: 1, green: 0.41, blue: 0.71), command: .pink)
+                    colorButton("Beyaz", color: .white, command: .white)
+                }
             }
         }
     }
@@ -182,11 +199,32 @@ struct ContentView: View {
     private var brightnessSection: some View {
         VStack(alignment: .leading, spacing: 13) {
             sectionHeading("Parlaklık", caption: "Kabin ışık seviyesini ayarla")
-            HStack(spacing: 9) {
-                brightnessButton("Kapalı", symbol: "sun.min", command: .brightnessOff)
-                brightnessButton("Orta", symbol: "sun.max", command: .brightnessMedium)
-                brightnessButton("Maksimum", symbol: "sun.max.fill", command: .brightnessMaximum)
-            }
+            Slider(
+                value: $brightnessSelection,
+                in: 0...9,
+                step: 1,
+                onEditingChanged: { isEditing in
+                    if !isEditing {
+                        bluetooth.sendBrightness(Int(brightnessSelection.rounded()))
+                    }
+                },
+                minimumValueLabel: {
+                    Image(systemName: "sun.min")
+                        .foregroundStyle(AmbientStyle.muted)
+                },
+                maximumValueLabel: {
+                    Image(systemName: "sun.max.fill")
+                        .foregroundStyle(AmbientStyle.cyan)
+                },
+                label: {
+                    Text("Parlaklık")
+                }
+            )
+            .tint(AmbientStyle.cyan)
+            .disabled(!bluetooth.canWrite)
+            .opacity(bluetooth.canWrite ? 1 : 0.48)
+            .accessibilityLabel("Parlaklık, on kademeli")
+            .accessibilityValue("Kademe \(Int(brightnessSelection.rounded()) + 1), 10 üzerinden")
         }
     }
 
@@ -249,7 +287,6 @@ struct ContentView: View {
 
     private func colorButton(
         _ title: String,
-        subtitle: String,
         color: Color,
         command: BluetoothController.Command
     ) -> some View {
@@ -267,9 +304,6 @@ struct ContentView: View {
                     Text(title)
                         .font(.system(size: 14, weight: .bold))
                         .foregroundStyle(.white)
-                    Text(subtitle)
-                        .font(.system(size: 11, weight: .medium))
-                        .foregroundStyle(AmbientStyle.muted)
                 }
                 Spacer(minLength: 0)
                 Image(systemName: "arrow.up.right")
@@ -289,33 +323,5 @@ struct ContentView: View {
         .opacity(bluetooth.canWrite ? 1 : 0.48)
     }
 
-    private func brightnessButton(
-        _ title: String,
-        symbol: String,
-        command: BluetoothController.Command
-    ) -> some View {
-        Button {
-            bluetooth.send(command)
-        } label: {
-            VStack(spacing: 9) {
-                Image(systemName: symbol)
-                    .font(.system(size: 17, weight: .semibold))
-                    .foregroundStyle(AmbientStyle.cyan)
-                Text(title)
-                    .font(.system(size: 11, weight: .semibold))
-                    .foregroundStyle(.white)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.8)
-            }
-            .frame(maxWidth: .infinity, minHeight: 67)
-            .background(AmbientStyle.panel, in: RoundedRectangle(cornerRadius: 17, style: .continuous))
-            .overlay {
-                RoundedRectangle(cornerRadius: 17, style: .continuous)
-                    .strokeBorder(.white.opacity(0.07), lineWidth: 1)
-            }
-        }
-        .buttonStyle(.plain)
-        .disabled(!bluetooth.canWrite)
-        .opacity(bluetooth.canWrite ? 1 : 0.48)
-    }
 }
+
