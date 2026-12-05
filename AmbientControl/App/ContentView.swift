@@ -208,14 +208,10 @@ struct ContentView: View {
                         bluetooth.sendBrightness(Int(brightnessSelection.rounded()))
                     }
                 },
-                minimumValueLabel: {
-                    Image(systemName: "sun.min")
-                        .foregroundStyle(AmbientStyle.muted)
-                },
-                maximumValueLabel: {
-                    Image(systemName: "sun.max.fill")
-                        .foregroundStyle(AmbientStyle.cyan)
-                },
+                minimumValueLabel: Image(systemName: "sun.min")
+                    .foregroundStyle(AmbientStyle.muted),
+                maximumValueLabel: Image(systemName: "sun.max.fill")
+                    .foregroundStyle(AmbientStyle.cyan),
                 label: {
                     Text("Parlaklık")
                 }
